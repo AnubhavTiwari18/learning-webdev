@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Feedback Survey</title>
+   <style>.formcont, .discover, .prefcont{
+  display: block;
+}
+body{
+  background: #1f1a33;
+  color: white;
+  font-family: "Iosevka" ,monospace;
+  font-size: 17px
+}
+
+h1, .description{
+  text-align: center;
+}
+
+.submitbutton{
+  padding: 12px;
+  width: 90%;
+  display: block;
+  margin: 0 auto;
+  cursor: pointer;
+  background: #4ed46d;
+  font-family: "Iosevka", monospace;
+  color: white;
+  font-size: 18px;
+}
+
+.group{
+  padding-left: 25px;
+  padding-right: 25px;
+  padding-top: 10px;
+  padding-bottom: 10px;  
+}
+
+.ac{
+  min-height: 120px;
+  width: 100%;
+}
+
+h1{
+  font-family: "Iosevka", monospace;
+}
+
+.formcont{
+  width:90%;
+  height: 27px;
+}
+
+.submitbutton:hover{
+  background: #296637
+}
+
+.box{
+  max-width: 720px;
+  width: 100%;
+  margin: 3.125rem auto 0 auto;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    z-index: -1;
+    background: rgba(135, 131, 214, 0.4);
+    background-image: linear-gradient(115deg, rgba(4, 2, 51, 0.8), rgba(46, 40, 168, 0.7)), url(data:image/jpeg;base64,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);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+form {
+    background: rgba(135, 131, 214, 0.4);
+    padding: 2.5rem 0.625rem;
+    border-radius: 0.25rem;
+    display: block;
+    margin-top: 0em;
+    unicode-bidi: isolate;
+}</style>
+  </head>
+  <body>
+    <h1 id="title">Feedback Survey</h1>
+    <p class="description"id="description">Help us to improve our platform by filling this form</p>
+    <div class="box">
+    <form id="survey-form">
+      <div class="group">
+        <label id="name-label" for="name" >Name</label>
+        <input name="name" id="name" type="text" required placeholder="Name" class="formcont">
+      </div>
+
+      <div class="group">
+        <label id="email-label" for="email" >Email</label>
+        <input name="email" id="email" type="email" required placeholder="Enter your Email" class="formcont">
+      </div>
+
+      <div class="group">
+        <label id="number-label" for="number">Age (optional)</label>
+        <input name="age" id="number" type="number" min="13" max="120" placeholder="Age" class="formcont">
+      </div>
+
+      <div class="group">
+        <label id="experiencelabel" for="experience">How was your experience?</label>
+        <select name="experience" id="dropdown" class="formcont">
+          <option disabled="" selected="" value="">Select an option</option>
+          <option value="excellent">Excellent</option>
+          <option value="good">Good</option>
+          <option value="average">Average</option>
+          <option value="poor">Poor</option>
+        </select>
+      </div>
+
+      <div class="group">
+        <p>Where did you find out about us?</p>
+        <label class="discover">
+          <input type="radio" class="radiobutton" name="radiobutton" value="friend">From a friend
+        </label>
+        <label class="discover">
+          <input type="radio" class="radiobutton" name="radiobutton" value="internet">From the internet
+        </label>
+        <label class="discover">
+          <input type="radio" class="radiobutton" name="radiobutton" value="other">Other
+        </label>
+      </div>
+
+      <div class="group">
+        <p>What features did you find most useful? (Check all that apply)</p>
+        <label class="prefcont"><input type="checkbox" class="pref" id="pref" value="User-friendly">User-friendly interface
+        </label>
+        <label class="prefcont"><input type="checkbox" class="pref" id="pref" value="Fast-performance">Fast performance
+        </label>
+        <label class="prefcont"><input type="checkbox" class="pref" id="pref" value="Attractive-design">Attractive design
+        </label>
+        <label class="prefcont"><input type="checkbox" class="pref" id="pref" value="Good-customersupport">Good customer support
+        </label>
+      </div>
+
+      <div class="group">
+        <p>Additional Comments</p>
+        <textarea id="comments" class="ac" name="comments" placeholder="Enter your comments here..."></textarea>
+      </div>
+
+      <div class="group">
+        <button type="submit" class="submitbutton" id="submit">Submit</button>
+      </div>
+    </form>
+    </div>
+  </body>
+</html>
